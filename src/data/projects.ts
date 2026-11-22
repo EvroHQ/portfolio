@@ -8,6 +8,7 @@ import dlCharcoal from "../assets/work/downloader-charcoal-signal-red.png";
 import evrodark from "../assets/work/evrodark.png";
 import fundoora from "../assets/work/fundoora.png";
 import midnight13 from "../assets/work/midnight13.png";
+import cherryDreams from "../assets/work/cherrydreams.png";
 import evrogamesLogo from "../assets/work/evrogames-Logo.png";
 import lunch from "../assets/work/lunch.png";
 import type { ImageMetadata } from "astro";
@@ -134,8 +135,52 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "midnight-13",
+    slug: "cherry-dreams",
     index: "A3",
+    title: "Cherry Dreams",
+    studio: "evrogames",
+    studioLogo: evrogamesLogo,
+    year: "2026",
+    kind: "Slot game · Design & dev",
+    stack: [
+      "Svelte 5",
+      "PixiJS 8",
+      "TypeScript",
+      "GSAP",
+      "Web Audio",
+      "Stake Engine",
+    ],
+    stat: "Max win 15,000×",
+    cover: cherryDreams,
+    coverAlt:
+      "Cherry Dreams slot game: a six-by-five grid of cherries, lucky cats and geisha portraits in a lacquered frame, between a geisha in a red kimono and a pagoda under a pink full moon",
+    status: "Live on Stake",
+    links: [],
+    summary:
+      "A 6×5 cluster slot set in a Japanese village under a pink full moon, where multipliers stick to their cells through every cascade — art-directed, designed and built end to end on the same stack as Midnight 13, and live on Stake.",
+    brief:
+      "After the dark clockwork of Midnight 13, I wanted the opposite mood: soft, warm and romantic. Pink blossom, lantern light and a geisha who watches over the reels, all in one hand-painted anime style.",
+    built: [
+      "The full art direction in one hand-painted style: background, lacquered frame, symbols, logo and the geisha mascot.",
+      "The game, rendered with PixiJS 8 on a fixed 1920×1080 stage (1080×1920 in portrait), animated with GSAP and pixi-filters.",
+      "Light mascot animation written in code rather than rigged, plus a Web Audio sound layer.",
+      "The interface in Svelte 5: bet bar, menus, rules and bonus screens over the canvas.",
+      "A TypeScript game engine that turns each spin into a book of events in Stake's RGS format, with RTP simulation, maths export and a mock RGS server.",
+    ],
+    details: [
+      "6×5 grid, cluster pays: five or more connected symbols win and tumble away, while multipliers stay on their cells through the cascades.",
+      "Board modifiers: a Gong multiplies a whole reel, Hanabi fireworks double the multipliers in a 3×3 area, a Fan hits every copy of one symbol and a Golden Fan every paying symbol.",
+      "Hanami Bonus (3 Lanterns): three lives, refilled by every new symbol; when they run out, the flowers and fans left on the board pay out.",
+      "Super Bonus (4+ Lanterns): 10 free spins with multipliers carried from spin to spin. Kitsune Bonus (3 masks): the same, opening with a Gong on every reel.",
+      "Feature modes: a 16-segment Random Bonus wheel, Bonus Chance, Blood Moon Spin with a 16× to 4,096× multiplier on every cell, and Max or Nothing, where a giant Geisha Wild slides down the reels.",
+      "Maximum win of 15,000× the base bet in every mode.",
+      "An asset pipeline in Python: GPU background removal (BiRefNet), Real-ESRGAN upscaling and ffmpeg, feeding the symbols and UI.",
+      "Images generated with ChatGPT, animations with Kling AI and music with Suno, finished in Ableton.",
+    ],
+  },
+  {
+    slug: "midnight-13",
+    index: "A4",
     title: "Midnight 13",
     studio: "evrogames",
     studioLogo: evrogamesLogo,
@@ -183,7 +228,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lunch",
-    index: "A4",
+    index: "A5",
     title: "Lunch",
     year: "2026",
     kind: "B2B ordering app · Full stack",
@@ -223,7 +268,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fundoora",
-    index: "A5",
+    index: "A6",
     title: "Fundoora",
     year: "2025",
     kind: "Crowdfunding platform",
@@ -262,7 +307,7 @@ export const projects: Project[] = [
   },
   {
     slug: "evro-dark",
-    index: "A6",
+    index: "A7",
     title: "Evro Dark",
     year: "2024",
     kind: "VS Code theme",

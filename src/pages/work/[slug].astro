@@ -14,6 +14,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const ar = typeof p.cover !== 'string' ? p.cover.width / p.cover.height : 1.6;
 // longest word drives the mobile title size so it never overflows the viewport
 const longest = Math.max(...p.title.split(/\s+/).map((w) => w.length));
+// break long titles into lines up front: a title that wraps on its own keeps a box as wide as its
+// max-width, which pushes the studio credit away from the last word; explicit breaks shrink it to the widest line
+const lines = p.title.split(/\s+/).reduce<string[]>((acc, w) => {
+  const last = acc[acc.length - 1];
+  if (last && last.length + 1 + w.length <= 11) acc[acc.length - 1] = `${last} ${w}`;
+  else acc.push(w);
+  return acc;
+}, []);
 ---
 <Base title={p.title} description={p.summary} page="case">
   <article class="case" data-section="case">
@@ -23,7 +31,7 @@ const longest = Math.max(...p.title.split(/\s+/).map((w) => w.length));
         <p class="label"><b>{p.index}</b> — {p.year} — {p.kind}</p>
       </div>
       <div class="case__name">
-        <h1 class="case__title display" data-split style={`--longest: ${longest}`}>{p.title}</h1>
+        <h1 class="case__title display" data-split style={`--longest: ${longest}`}>{lines.map((l, i) => <>{i > 0 && <>{' '}<br /></>}{l}</>)}</h1>
         {p.studio && (
           <p class="label case__studio reveal" style="--d:.3s">
             by {p.studioLogo ? <Image class="case__studio-logo" src={p.studioLogo} alt={p.studio} height={64} /> : <b>{p.studio}</b>}
@@ -101,7 +109,7 @@ const longest = Math.max(...p.title.split(/\s+/).map((w) => w.length));
   .case__name { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px clamp(20px, calc(var(--u) * 2.5), 48px); }
   .case__studio { display: flex; align-items: center; gap: 12px; padding-bottom: .9em; white-space: nowrap; }
   .case__studio-logo { height: clamp(18px, calc(var(--u) * 1.7), 30px); width: auto; }
-  .case__title { font-size: min(calc(var(--u) * 10.5), 22vh, 210px); max-width: 11ch; }
+  .case__title { font-size: min(calc(var(--u) * 10.5), 22vh, 210px); max-width: 100%; }
   .case__intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, calc(var(--u) * 6), 120px); align-items: start; margin-top: clamp(40px, 7vh, 88px); }
   .case__summary { font: 500 clamp(20px, min(calc(var(--u) * 2.1), 3.6vh), 40px)/1.2 var(--sans); letter-spacing: -.035em; color: var(--ink-2); text-wrap: pretty; }
   .case__meta { display: grid; gap: 0; border-top: 1px solid var(--line); }
