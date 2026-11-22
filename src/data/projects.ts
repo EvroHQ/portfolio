@@ -175,7 +175,7 @@ export const projects: Project[] = [
       "Feature modes: a 16-segment Random Bonus wheel, Bonus Chance, Blood Moon Spin with a 16× to 4,096× multiplier on every cell, and Max or Nothing, where a giant Geisha Wild slides down the reels.",
       "Maximum win of 15,000× the base bet in every mode.",
       "An asset pipeline in Python: GPU background removal (BiRefNet), Real-ESRGAN upscaling and ffmpeg, feeding the symbols and UI.",
-      "Images generated with ChatGPT, animations with Kling AI and music with Suno, finished in Ableton.",
+      "Images generated with ChatGPT and music with Suno, finished in Ableton.",
     ],
   },
   {
